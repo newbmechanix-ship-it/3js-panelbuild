@@ -1,0 +1,73 @@
+{
+  "$schema": "../schema/panel-spec.schema.json",
+  "name": "agent_overhead_power_panel",
+  "description": "Small example panel generated from a file spec for agent workflows.",
+  "size": { "width": 4.8, "height": 2.4, "thickness": 0.12 },
+  "grid": { "cols": 12, "rows": 6 },
+  "color": "#555852",
+  "position": { "x": 0, "y": 0, "z": 0 },
+  "rotation": { "x": -8, "y": 0, "z": 0 },
+  "divisions": [
+    {
+      "id": "electrical_plate",
+      "cell": { "col": 0, "row": 0, "w": 6, "h": 3 },
+      "border": 0.045,
+      "height": 0.05
+    },
+    {
+      "id": "engine_plate",
+      "cell": { "col": 6, "row": 0, "w": 6, "h": 3 },
+      "border": 0.045,
+      "height": 0.05
+    }
+  ],
+  "controls": [
+    {
+      "id": "battery_master",
+      "type": "BS-001",
+      "cell": { "col": 1, "row": 1, "w": 1, "h": 1 },
+      "labels": { "top": "BATT", "bottom": "ON" },
+      "group": "electrical",
+      "state": "lit-green",
+      "endpoints": {
+        "onPress": "electrical.toggleBattery",
+        "onStateChanged": "electrical.onBatteryChanged"
+      }
+    },
+    {
+      "id": "apu_guard",
+      "type": "BS-005",
+      "cell": { "col": 7, "row": 1, "w": 1, "h": 2 },
+      "labels": { "top": "APU", "bottom": "START" },
+      "group": "engine_start",
+      "state": "guard-closed",
+      "endpoints": {
+        "onGuardChanged": "engineStart.onApuGuard",
+        "onSelect": "engineStart.toggleApu"
+      }
+    },
+    {
+      "id": "engine_mode",
+      "type": "BS-006",
+      "cell": { "col": 9, "row": 1, "w": 2, "h": 2 },
+      "labels": { "dial": "MODE" },
+      "group": "engine_start",
+      "state": "detent:1",
+      "endpoints": {
+        "onRotate": "engineStart.setMode",
+        "onStateChanged": "engineStart.onModeChanged"
+      }
+    },
+    {
+      "id": "bus_voltage",
+      "type": "BS-008",
+      "cell": { "col": 2, "row": 4, "w": 3, "h": 1 },
+      "labels": { "caption": "BUS", "text": "27.4" },
+      "group": "electrical",
+      "state": "text",
+      "endpoints": {
+        "setText": "electrical.setBusVoltageText"
+      }
+    }
+  ]
+}

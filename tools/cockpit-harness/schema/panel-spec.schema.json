@@ -1,0 +1,129 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "machinehum-cockpit-panel-spec.schema.json",
+  "title": "MachineHum Cockpit Harness Panel Spec",
+  "oneOf": [
+    { "$ref": "#/$defs/panelSpec" },
+    { "$ref": "#/$defs/packageSpec" }
+  ],
+  "$defs": {
+    "packageSpec": {
+      "type": "object",
+      "required": ["name", "panels"],
+      "properties": {
+        "name": { "type": "string" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "defaults": { "$ref": "#/$defs/panelDefaults" },
+        "panels": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/panelSpec" }
+        }
+      }
+    },
+    "panelSpec": {
+      "type": "object",
+      "required": ["name", "size", "grid"],
+      "properties": {
+        "name": { "type": "string" },
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "size": { "$ref": "#/$defs/size" },
+        "grid": { "$ref": "#/$defs/grid" },
+        "color": { "type": "string" },
+        "position": { "$ref": "#/$defs/vector3" },
+        "rotation": { "$ref": "#/$defs/vector3" },
+        "divisions": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/division" }
+        },
+        "controls": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/control" }
+        }
+      }
+    },
+    "panelDefaults": {
+      "type": "object",
+      "properties": {
+        "size": { "$ref": "#/$defs/size" },
+        "grid": { "$ref": "#/$defs/grid" },
+        "color": { "type": "string" },
+        "position": { "$ref": "#/$defs/vector3" },
+        "rotation": { "$ref": "#/$defs/vector3" }
+      }
+    },
+    "size": {
+      "type": "object",
+      "required": ["width", "height"],
+      "properties": {
+        "width": { "type": "number", "minimum": 0.1 },
+        "height": { "type": "number", "minimum": 0.1 },
+        "thickness": { "type": "number", "minimum": 0.01 }
+      }
+    },
+    "grid": {
+      "type": "object",
+      "required": ["cols", "rows"],
+      "properties": {
+        "cols": { "type": "integer", "minimum": 1 },
+        "rows": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "vector3": {
+      "type": "object",
+      "properties": {
+        "x": { "type": "number" },
+        "y": { "type": "number" },
+        "z": { "type": "number" }
+      }
+    },
+    "cell": {
+      "type": "object",
+      "required": ["col", "row"],
+      "properties": {
+        "col": { "type": "integer", "minimum": 0 },
+        "row": { "type": "integer", "minimum": 0 },
+        "w": { "type": "integer", "minimum": 1 },
+        "h": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "division": {
+      "type": "object",
+      "required": ["id", "cell"],
+      "properties": {
+        "id": { "type": "string" },
+        "sectionId": { "type": "string" },
+        "cell": { "$ref": "#/$defs/cell" },
+        "border": { "type": "number", "minimum": 0.005 },
+        "height": { "type": "number", "minimum": 0.005 },
+        "asset": { "$ref": "#/$defs/asset" }
+      }
+    },
+    "asset": {
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "type": { "enum": ["glb"] },
+        "path": { "type": "string" },
+        "fit": { "enum": ["stretch-to-bounds"] }
+      }
+    },
+    "control": {
+      "type": "object",
+      "required": ["id", "type", "cell"],
+      "properties": {
+        "id": { "type": "string" },
+        "type": { "type": "string" },
+        "sectionId": { "type": "string" },
+        "cell": { "$ref": "#/$defs/cell" },
+        "labels": { "type": "object" },
+        "group": { "type": "string" },
+        "state": { "type": "string" },
+        "endpoints": { "type": "object" }
+      }
+    }
+  }
+}

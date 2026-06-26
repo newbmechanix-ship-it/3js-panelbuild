@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>3JS Panelbuild</title>
+</head>
+
+<body>
+  <div id="builder-shell">
+    <header id="builder-toolbar">
+      <div class="brand-block">
+        <span>Three.js</span>
+        <strong>Panelbuild</strong>
+      </div>
+      <div class="toolbar-group">
+        <button id="new-panel" type="button">Create Panel</button>
+        <button id="split-vertical" type="button">Split Vertical</button>
+        <button id="split-horizontal" type="button">Split Horizontal</button>
+        <button id="divider-tool" type="button">Division Panel</button>
+        <button id="reset-divisions" type="button">Reset Divisions</button>
+        <button id="delete-selected" type="button">Delete</button>
+      </div>
+      <div class="toolbar-group">
+        <select id="model-library" aria-label="GLB model library"></select>
+        <button id="load-library-model" type="button">Load GLB</button>
+        <label class="file-button">
+          Import GLB
+          <input id="import-glb" type="file" accept=".glb,.gltf,model/gltf-binary,model/gltf+json" />
+        </label>
+      </div>
+      <div class="toolbar-group export-group">
+        <button id="export-json" type="button">Export JSON</button>
+        <button id="export-module" type="button">Export JS</button>
+        <button id="export-glb" type="button">Export GLB</button>
+        <button id="save-export-folder" type="button">Save Folder</button>
+      </div>
+    </header>
+
+    <aside id="left-panel" class="builder-panel">
+      <section>
+        <h2>Controls</h2>
+        <div id="control-palette" class="control-palette"></div>
+      </section>
+      <section>
+        <h2>Panel Library</h2>
+        <div class="library-actions">
+          <button id="save-panel-library" type="button">Save Selected</button>
+          <button id="delete-panel-library" type="button">Delete Saved</button>
+        </div>
+        <select id="panel-library" size="7" aria-label="Saved panel library"></select>
+        <button id="load-panel-library" type="button">Load Selected Panel</button>
+      </section>
+    </aside>
+
+    <main id="viewport-wrap">
+      <canvas id="builder-canvas"></canvas>
+      <div id="status-bar">Ready</div>
+    </main>
+
+    <aside id="right-panel" class="builder-panel">
+      <section>
+        <h2>Selection</h2>
+        <div id="selection-summary" class="selection-summary">No selection</div>
+      </section>
+
+      <section id="panel-inspector" class="inspector-section" hidden>
+        <h2>Panel</h2>
+        <label>Name <input id="panel-name" type="text" /></label>
+        <div class="input-grid">
+          <label>Width <input id="panel-width" type="number" min="1" step="0.25" /></label>
+          <label>Height <input id="panel-height" type="number" min="1" step="0.25" /></label>
+          <label>Thick <input id="panel-thickness" type="number" min="0.02" step="0.01" /></label>
+        </div>
+        <label>Color <input id="panel-color" type="color" /></label>
+        <div class="input-grid">
+          <label>X <input id="panel-pos-x" type="number" step="0.05" /></label>
+          <label>Y <input id="panel-pos-y" type="number" step="0.05" /></label>
+          <label>Z <input id="panel-pos-z" type="number" step="0.05" /></label>
+        </div>
+        <div class="input-grid">
+          <label>RX <input id="panel-rot-x" type="number" step="1" /></label>
+          <label>RY <input id="panel-rot-y" type="number" step="1" /></label>
+          <label>RZ <input id="panel-rot-z" type="number" step="1" /></label>
+        </div>
+        <label>Mount <select id="panel-mount"></select></label>
+      </section>
+
+      <section id="divider-inspector" class="inspector-section" hidden>
+        <h2>Division</h2>
+        <div id="divider-summary" class="selection-summary">Division</div>
+        <div class="input-grid">
+          <label>Border <input id="divider-thickness" type="number" min="0.01" step="0.01" /></label>
+          <label>Rise <input id="divider-height" type="number" min="0.01" step="0.01" /></label>
+        </div>
+      </section>
+
+      <section id="control-inspector" class="inspector-section" hidden>
+        <h2>Control</h2>
+        <label>ID <input id="control-id" type="text" /></label>
+        <label>Group <input id="control-group" type="text" /></label>
+        <label>State <select id="control-state"></select></label>
+        <div id="label-fields" class="field-stack"></div>
+        <div id="endpoint-fields" class="field-stack"></div>
+      </section>
+
+      <section id="model-inspector" class="inspector-section" hidden>
+        <h2>GLB Model</h2>
+        <label>Name <input id="model-name" type="text" /></label>
+        <div class="input-grid">
+          <label>X <input id="model-pos-x" type="number" step="0.05" /></label>
+          <label>Y <input id="model-pos-y" type="number" step="0.05" /></label>
+          <label>Z <input id="model-pos-z" type="number" step="0.05" /></label>
+        </div>
+        <div class="input-grid">
+          <label>Scale <input id="model-scale" type="number" min="0.01" step="0.05" /></label>
+          <label>RY <input id="model-rot-y" type="number" step="1" /></label>
+        </div>
+      </section>
+    </aside>
+  </div>
+
+  <script type="module" src="/src/cockpitBuilder/main.js"></script>
+</body>
+
+</html>

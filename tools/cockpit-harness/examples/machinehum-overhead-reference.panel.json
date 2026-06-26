@@ -1,0 +1,401 @@
+{
+  "$schema": "../schema/panel-spec.schema.json",
+  "name": "machinehum_overhead_panel",
+  "title": "MachineHum Reference Overhead Panel",
+  "description": "Dense overhead cockpit panel based on the MachineHum reference image: electrical, fuel, start, motion, avionics, and service utilities.",
+  "size": { "width": 8.8, "height": 5.2, "thickness": 0.12 },
+  "grid": { "cols": 44, "rows": 26 },
+  "color": "#222622",
+  "position": { "x": 0, "y": 0, "z": 0 },
+  "rotation": { "x": -8, "y": 0, "z": 0 },
+  "divisions": [
+    { "id": "electrical", "name": "1 ELECTRICAL", "cell": { "col": 0, "row": 0, "w": 12, "h": 8 }, "border": 0.035, "height": 0.025 },
+    { "id": "fuel_cut", "name": "2 FUEL / CUT", "cell": { "col": 12, "row": 0, "w": 16, "h": 8 }, "border": 0.035, "height": 0.025 },
+    { "id": "start_engine", "name": "3 START / ENGINE", "cell": { "col": 28, "row": 0, "w": 16, "h": 16 }, "border": 0.035, "height": 0.025 },
+    { "id": "hydraulics_motion", "name": "4 HYDRAULICS / MOTION", "cell": { "col": 0, "row": 8, "w": 13, "h": 8 }, "border": 0.035, "height": 0.025 },
+    { "id": "avionics_crew", "name": "5 AVIONICS / CREW", "cell": { "col": 13, "row": 8, "w": 15, "h": 8 }, "border": 0.035, "height": 0.025 },
+    { "id": "service_utilities", "name": "6 SERVICE UTILITIES", "cell": { "col": 0, "row": 16, "w": 44, "h": 10 }, "border": 0.035, "height": 0.025 }
+  ],
+  "controls": [
+    {
+      "id": "battery",
+      "type": "BS-002",
+      "cell": { "col": 1, "row": 2, "w": 5, "h": 2 },
+      "labels": { "top": "BATTERY", "bottom": "power" },
+      "group": "electrical",
+      "state": "lit-red",
+      "endpoints": { "onPress": "electrical.toggleBattery" },
+      "metadata": { "theme": "yellow", "lamp": "red", "guard": "red" }
+    },
+    {
+      "id": "inv_1",
+      "type": "BS-002",
+      "cell": { "col": 6, "row": 2, "w": 5, "h": 2 },
+      "labels": { "top": "INV 1", "bottom": "inverter 1" },
+      "group": "electrical",
+      "state": "lit-green",
+      "metadata": { "theme": "yellow", "lamp": "green" }
+    },
+    {
+      "id": "inv_2",
+      "type": "BS-002",
+      "cell": { "col": 1, "row": 5, "w": 5, "h": 2 },
+      "labels": { "top": "INV 2", "bottom": "inverter 2" },
+      "group": "electrical",
+      "state": "lit-green",
+      "metadata": { "theme": "yellow", "lamp": "green" }
+    },
+    {
+      "id": "bus_tie",
+      "type": "BS-002",
+      "cell": { "col": 6, "row": 5, "w": 5, "h": 2 },
+      "labels": { "top": "BUS TIE", "bottom": "bus tie" },
+      "group": "electrical",
+      "state": "lit-green",
+      "metadata": { "theme": "yellow", "lamp": "green" }
+    },
+    {
+      "id": "fuel_l",
+      "type": "BS-002",
+      "cell": { "col": 13, "row": 2, "w": 6, "h": 2 },
+      "labels": { "top": "FUEL L", "bottom": "fuel valve" },
+      "group": "fuel",
+      "state": "lit-green",
+      "metadata": { "theme": "green", "lamp": "green" }
+    },
+    {
+      "id": "fuel_r",
+      "type": "BS-002",
+      "cell": { "col": 21, "row": 2, "w": 6, "h": 2 },
+      "labels": { "top": "FUEL R", "bottom": "fuel valve" },
+      "group": "fuel",
+      "state": "lit-green",
+      "metadata": { "theme": "green", "lamp": "green" }
+    },
+    {
+      "id": "cut_l",
+      "type": "BS-002",
+      "cell": { "col": 13, "row": 4, "w": 6, "h": 2 },
+      "labels": { "top": "CUT L", "bottom": "cutoff valve" },
+      "group": "fuel",
+      "state": "lit-red",
+      "metadata": { "theme": "green", "lamp": "red", "guard": "red" }
+    },
+    {
+      "id": "cut_r",
+      "type": "BS-002",
+      "cell": { "col": 21, "row": 4, "w": 6, "h": 2 },
+      "labels": { "top": "CUT R", "bottom": "cutoff valve" },
+      "group": "fuel",
+      "state": "lit-red",
+      "metadata": { "theme": "green", "lamp": "red", "guard": "red" }
+    },
+    {
+      "id": "fuel_pumps",
+      "type": "BS-002",
+      "cell": { "col": 13, "row": 6, "w": 6, "h": 2 },
+      "labels": { "top": "PUMPS", "bottom": "fuel pumps" },
+      "group": "fuel",
+      "state": "lit-green",
+      "metadata": { "theme": "green", "lamp": "green" }
+    },
+    {
+      "id": "fuel_press",
+      "type": "BS-002",
+      "cell": { "col": 21, "row": 6, "w": 4, "h": 2 },
+      "labels": { "top": "PRESS", "bottom": "fuel pressure" },
+      "group": "fuel",
+      "state": "lit-green",
+      "metadata": { "theme": "green", "lamp": "green" }
+    },
+    {
+      "id": "fuel_pressure_readout",
+      "type": "BS-008",
+      "cell": { "col": 25, "row": 6, "w": 3, "h": 2 },
+      "labels": { "caption": "PSI", "text": "12010" },
+      "group": "fuel",
+      "state": "text",
+      "metadata": { "theme": "green", "lamp": "green" }
+    },
+    {
+      "id": "apu_start",
+      "type": "BS-002",
+      "cell": { "col": 29, "row": 2, "w": 6, "h": 2 },
+      "labels": { "top": "APU START", "bottom": "apu" },
+      "group": "engine_start",
+      "state": "lit-amber",
+      "metadata": { "theme": "orange", "lamp": "amber" }
+    },
+    {
+      "id": "apu_gen",
+      "type": "BS-002",
+      "cell": { "col": 36, "row": 2, "w": 6, "h": 2 },
+      "labels": { "top": "APU GEN", "bottom": "apu gen" },
+      "group": "engine_start",
+      "state": "lit-green",
+      "metadata": { "theme": "orange", "lamp": "green" }
+    },
+    {
+      "id": "starter_mode",
+      "type": "BS-006",
+      "cell": { "col": 29, "row": 4, "w": 13, "h": 4 },
+      "labels": { "dial": "CRANK / START" },
+      "group": "engine_start",
+      "state": "detent:2",
+      "endpoints": { "onRotate": "engineStart.setStarterMode" },
+      "metadata": { "theme": "orange", "detents": "CRANK OFF START" }
+    },
+    {
+      "id": "engine_l",
+      "type": "BS-002",
+      "cell": { "col": 29, "row": 9, "w": 6, "h": 2 },
+      "labels": { "top": "ENG L", "bottom": "engine left" },
+      "group": "engine_start",
+      "state": "lit-green",
+      "metadata": { "theme": "orange", "lamp": "green" }
+    },
+    {
+      "id": "engine_r",
+      "type": "BS-002",
+      "cell": { "col": 36, "row": 9, "w": 6, "h": 2 },
+      "labels": { "top": "ENG R", "bottom": "engine right" },
+      "group": "engine_start",
+      "state": "lit-green",
+      "metadata": { "theme": "orange", "lamp": "green" }
+    },
+    {
+      "id": "gen_l",
+      "type": "BS-002",
+      "cell": { "col": 29, "row": 11, "w": 6, "h": 2 },
+      "labels": { "top": "GEN L", "bottom": "gen left" },
+      "group": "engine_start",
+      "state": "lit-green",
+      "metadata": { "theme": "orange", "lamp": "green" }
+    },
+    {
+      "id": "gen_r",
+      "type": "BS-002",
+      "cell": { "col": 36, "row": 11, "w": 6, "h": 2 },
+      "labels": { "top": "GEN R", "bottom": "gen right" },
+      "group": "engine_start",
+      "state": "lit-green",
+      "metadata": { "theme": "orange", "lamp": "green" }
+    },
+    {
+      "id": "rpm_egt",
+      "type": "BS-008",
+      "cell": { "col": 29, "row": 13, "w": 13, "h": 2 },
+      "labels": { "caption": "RPM / EGT", "text": "RPM 100.3%  EGT 585C" },
+      "group": "engine_start",
+      "state": "text",
+      "metadata": { "theme": "orange", "lamp": "green" }
+    },
+    {
+      "id": "hydraulics",
+      "type": "BS-002",
+      "cell": { "col": 1, "row": 10, "w": 5, "h": 2 },
+      "labels": { "top": "HYDRAULICS", "bottom": "system power" },
+      "group": "motion",
+      "state": "lit-green",
+      "metadata": { "theme": "blue", "lamp": "blue" }
+    },
+    {
+      "id": "boost_arm",
+      "type": "BS-002",
+      "cell": { "col": 7, "row": 10, "w": 5, "h": 2 },
+      "labels": { "top": "BOOST ARM", "bottom": "boost arm" },
+      "group": "motion",
+      "state": "lit-green",
+      "metadata": { "theme": "blue", "lamp": "blue" }
+    },
+    {
+      "id": "slide",
+      "type": "BS-002",
+      "cell": { "col": 1, "row": 12, "w": 5, "h": 2 },
+      "labels": { "top": "SLIDE", "bottom": "slide assist" },
+      "group": "motion",
+      "state": "lit-green",
+      "metadata": { "theme": "blue", "lamp": "blue" }
+    },
+    {
+      "id": "mag_brake",
+      "type": "BS-002",
+      "cell": { "col": 7, "row": 12, "w": 5, "h": 2 },
+      "labels": { "top": "MAG BRAKE", "bottom": "mag brake" },
+      "group": "motion",
+      "state": "lit-green",
+      "metadata": { "theme": "blue", "lamp": "white" }
+    },
+    {
+      "id": "hyd_press",
+      "type": "BS-002",
+      "cell": { "col": 1, "row": 14, "w": 5, "h": 2 },
+      "labels": { "top": "HYD PRESS", "bottom": "system pressure" },
+      "group": "motion",
+      "state": "lit-green",
+      "metadata": { "theme": "blue", "lamp": "blue" }
+    },
+    {
+      "id": "actuator_load",
+      "type": "BS-008",
+      "cell": { "col": 7, "row": 14, "w": 5, "h": 2 },
+      "labels": { "caption": "ACTUATOR LOAD", "text": "3150 PSI" },
+      "group": "motion",
+      "state": "text",
+      "metadata": { "theme": "blue", "lamp": "blue" }
+    },
+    {
+      "id": "radio",
+      "type": "BS-002",
+      "cell": { "col": 14, "row": 10, "w": 6, "h": 2 },
+      "labels": { "top": "RADIO", "bottom": "comms" },
+      "group": "avionics",
+      "state": "lit-green",
+      "metadata": { "theme": "cyan", "lamp": "green" }
+    },
+    {
+      "id": "nav_dop",
+      "type": "BS-002",
+      "cell": { "col": 21, "row": 10, "w": 6, "h": 2 },
+      "labels": { "top": "NAV / DOP", "bottom": "navigation" },
+      "group": "avionics",
+      "state": "lit-green",
+      "metadata": { "theme": "cyan", "lamp": "green" }
+    },
+    {
+      "id": "radar",
+      "type": "BS-002",
+      "cell": { "col": 14, "row": 12, "w": 6, "h": 2 },
+      "labels": { "top": "RADAR", "bottom": "radar" },
+      "group": "avionics",
+      "state": "lit-green",
+      "metadata": { "theme": "cyan", "lamp": "green" }
+    },
+    {
+      "id": "wide_view",
+      "type": "BS-002",
+      "cell": { "col": 21, "row": 12, "w": 6, "h": 2 },
+      "labels": { "top": "WIDE", "bottom": "wide view" },
+      "group": "crew",
+      "state": "lit-green",
+      "metadata": { "theme": "cyan", "lamp": "green" }
+    },
+    {
+      "id": "hatch",
+      "type": "BS-002",
+      "cell": { "col": 14, "row": 14, "w": 6, "h": 2 },
+      "labels": { "top": "HATCH", "bottom": "hatch" },
+      "group": "crew",
+      "state": "off",
+      "metadata": { "theme": "white", "lamp": "white" }
+    },
+    {
+      "id": "ladder",
+      "type": "BS-002",
+      "cell": { "col": 21, "row": 14, "w": 6, "h": 2 },
+      "labels": { "top": "LADDER", "bottom": "ladder" },
+      "group": "crew",
+      "state": "off",
+      "metadata": { "theme": "white", "lamp": "white" }
+    },
+    {
+      "id": "cabin_fan",
+      "type": "BS-007",
+      "cell": { "col": 1, "row": 18, "w": 5, "h": 3 },
+      "labels": { "top": "CABIN FAN", "bottom": "fan speed" },
+      "group": "service",
+      "state": "value:2",
+      "metadata": { "theme": "white", "detents": "OFF LOW HIGH" }
+    },
+    {
+      "id": "ac_heat",
+      "type": "BS-007",
+      "cell": { "col": 6, "row": 18, "w": 6, "h": 3 },
+      "labels": { "top": "AC / HEAT", "bottom": "temp control" },
+      "group": "service",
+      "state": "value:3",
+      "metadata": { "theme": "white", "detents": "COOL HOT" }
+    },
+    {
+      "id": "defrost",
+      "type": "BS-010",
+      "cell": { "col": 13, "row": 18, "w": 5, "h": 3 },
+      "labels": { "caption": "DEFROST" },
+      "group": "service",
+      "state": "in",
+      "metadata": { "theme": "white", "lamp": "green", "sub": "windshield" }
+    },
+    {
+      "id": "vent",
+      "type": "BS-010",
+      "cell": { "col": 19, "row": 18, "w": 5, "h": 3 },
+      "labels": { "caption": "VENT" },
+      "group": "service",
+      "state": "in",
+      "metadata": { "theme": "white", "lamp": "green", "sub": "cabin vent" }
+    },
+    {
+      "id": "cabin_light",
+      "type": "BS-007",
+      "cell": { "col": 25, "row": 18, "w": 5, "h": 3 },
+      "labels": { "top": "CABIN LIGHT", "bottom": "interior" },
+      "group": "service",
+      "state": "value:1",
+      "metadata": { "theme": "white", "detents": "OFF DIM" }
+    },
+    {
+      "id": "panel_dim",
+      "type": "BS-007",
+      "cell": { "col": 31, "row": 18, "w": 5, "h": 3 },
+      "labels": { "top": "PANEL DIM", "bottom": "instruments" },
+      "group": "service",
+      "state": "value:2",
+      "metadata": { "theme": "white", "detents": "OFF DIM" }
+    },
+    {
+      "id": "ext_lights",
+      "type": "BS-010",
+      "cell": { "col": 37, "row": 18, "w": 6, "h": 3 },
+      "labels": { "caption": "EXT LIGHTS" },
+      "group": "service",
+      "state": "in",
+      "metadata": { "theme": "white", "lamp": "green", "sub": "exterior" }
+    },
+    {
+      "id": "wiper_wash",
+      "type": "BS-010",
+      "cell": { "col": 1, "row": 22, "w": 6, "h": 2 },
+      "labels": { "caption": "WIPER / WASH" },
+      "group": "service",
+      "state": "in",
+      "metadata": { "theme": "white", "lamp": "green", "sub": "windshield" }
+    },
+    {
+      "id": "air_filter",
+      "type": "BS-010",
+      "cell": { "col": 8, "row": 22, "w": 6, "h": 2 },
+      "labels": { "caption": "AIR FILTER" },
+      "group": "service",
+      "state": "in",
+      "metadata": { "theme": "white", "lamp": "green", "sub": "recirc filter" }
+    },
+    {
+      "id": "test_reset",
+      "type": "BS-005",
+      "cell": { "col": 17, "row": 22, "w": 8, "h": 2 },
+      "labels": { "top": "TEST / RESET", "bottom": "system test" },
+      "group": "service",
+      "state": "guard-closed",
+      "metadata": { "theme": "white", "guard": "red" }
+    },
+    {
+      "id": "service_mode",
+      "type": "BS-002",
+      "cell": { "col": 31, "row": 22, "w": 10, "h": 2 },
+      "labels": { "top": "SERVICE MODE", "bottom": "maintenance" },
+      "group": "service",
+      "state": "lit-amber",
+      "metadata": { "theme": "white", "lamp": "amber" }
+    }
+  ]
+}
